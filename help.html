@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Help Center – Shuddh Jain Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<nav id="navbar" class="scrolled">
+  <a href="index.html" class="logo"><span class="logo-icon">☸</span><span>Shuddh<em>.</em></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#menu">Menu</a></li>
+    <li><a href="cart.html">🛒 Cart</a></li>
+    <li><a href="help.html" class="nav-active">Help</a></li>
+    <li><a href="login.html" class="nav-login">Login</a></li>
+    <li><a href="signup.html" class="nav-signup">Get Started</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="help-hero">
+  <div class="help-hero-blob1"></div><div class="help-hero-blob2"></div>
+  <p class="section-tag" style="justify-content:center;color:var(--gold)">Support Center</p>
+  <h1>How can we <em>help you?</em></h1>
+  <p>Find answers, manage orders, contact support — all in one pure place.</p>
+  <div class="help-search">
+    <input type="text" id="helpSearch" placeholder="Search e.g. 'cancel order', 'refund', 'paryushana'..." onkeydown="if(event.key==='Enter') doSearch()"/>
+    <button onclick="doSearch()">Search</button>
+  </div>
+  <div class="help-search-tags">
+    <span onclick="quickSearch('cancel order')">Cancel order</span>
+    <span onclick="quickSearch('track delivery')">Track delivery</span>
+    <span onclick="quickSearch('refund')">Refund policy</span>
+    <span onclick="quickSearch('paryushana')">Paryushana menu</span>
+    <span onclick="quickSearch('coupon')">Coupon codes</span>
+    <span onclick="quickSearch('jain certification')">Jain certification</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="help-categories">
+  <div class="section-header center">
+    <p class="section-tag">Browse Topics</p>
+    <h2 class="section-title">What do you need help with?</h2>
+  </div>
+  <div class="help-cat-grid">
+    <a class="help-cat-card" onclick="jumpFaq('orders')"><span class="help-cat-icon">📦</span><h3>Orders & Tracking</h3><p>Place, modify, cancel orders and track your delivery live.</p><span class="help-cat-count">12 articles</span></a>
+    <a class="help-cat-card" onclick="jumpFaq('payment')"><span class="help-cat-icon">💳</span><h3>Payments & Refunds</h3><p>Billing questions, payment methods, and refund timelines.</p><span class="help-cat-count">8 articles</span></a>
+    <a class="help-cat-card" onclick="jumpFaq('food')"><span class="help-cat-icon">🌿</span><h3>Jain Food & Quality</h3><p>Ingredients, certifications, Paryushana menus, and diet details.</p><span class="help-cat-count">15 articles</span></a>
+    <a class="help-cat-card" onclick="jumpFaq('account')"><span class="help-cat-icon">👤</span><h3>Account & Profile</h3><p>Manage your profile, addresses, and notification preferences.</p><span class="help-cat-count">6 articles</span></a>
+    <a class="help-cat-card" onclick="jumpFaq('delivery')"><span class="help-cat-icon">🚴</span><h3>Delivery & Areas</h3><p>Service areas, timings, live tracking, and packaging info.</p><span class="help-cat-count">9 articles</span></a>
+    <a class="help-cat-card" onclick="jumpFaq('offers')"><span class="help-cat-icon">🎁</span><h3>Offers & Coupons</h3><p>Apply promo codes, loyalty rewards, and referral bonuses.</p><span class="help-cat-count">5 articles</span></a>
+    <a class="help-cat-card" href="cart.html"><span class="help-cat-icon">🛒</span><h3>Cart & Checkout</h3><p>How to use the cart, apply coupons, and checkout securely.</p><span class="help-cat-count">Go to Cart →</span></a>
+    <a class="help-cat-card" onclick="openAI()"><span class="help-cat-icon">🤖</span><h3>AI Food Assistant</h3><p>Ask our AI for dish recommendations and Jain food guidance.</p><span class="help-cat-count">Chat now →</span></a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="help-faq" id="faqSection">
+  <div class="section-header">
+    <p class="section-tag">FAQ</p>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-tabs">
+    <button class="faq-tab active" data-tab="orders" onclick="setTab('orders',this)">📦 Orders</button>
+    <button class="faq-tab" data-tab="payment" onclick="setTab('payment',this)">💳 Payments</button>
+    <button class="faq-tab" data-tab="food" onclick="setTab('food',this)">🌿 Jain Food</button>
+    <button class="faq-tab" data-tab="delivery" onclick="setTab('delivery',this)">🚴 Delivery</button>
+    <button class="faq-tab" data-tab="account" onclick="setTab('account',this)">👤 Account</button>
+    <button class="faq-tab" data-tab="offers" onclick="setTab('offers',this)">🎁 Offers</button>
+  </div>
+  <div class="faq-list" id="faqList"></div>
+</section>
+
+<!-- CONTACT OPTIONS -->
+<section class="help-contact">
+  <div class="section-header center">
+    <p class="section-tag">Still Need Help?</p>
+    <h2 class="section-title">Reach Out Anytime 🙏</h2>
+    <p class="section-desc">Our Jain food experts are available every day to assist with any concern.</p>
+  </div>
+  <div class="help-contact-grid">
+    <div class="help-contact-card">
+      <span class="hcc-icon">💬</span>
+      <span class="hcc-badge">Avg reply: 2 min</span>
+      <h3>Live AI Chat</h3>
+      <p>Chat with our AI-powered assistant who understands Jain dietary needs, order issues, and menu questions instantly.</p>
+      <button class="btn-primary" style="width:100%" onclick="openAI()">Start Chat 🤖</button>
+    </div>
+    <div class="help-contact-card">
+      <span class="hcc-icon">📞</span>
+      <span class="hcc-badge orange">Mon–Sun 7am–10pm</span>
+      <h3>Phone Support</h3>
+      <p>Speak directly to our team for urgent order issues, bulk catering queries, or Paryushana special requests.</p>
+      <a href="tel:+919876543210" class="btn-primary" style="width:100%;display:block;text-align:center;text-decoration:none">Call +91 98765 43210</a>
+    </div>
+    <div class="help-contact-card">
+      <span class="hcc-icon">📧</span>
+      <span class="hcc-badge blue">Reply within 4 hrs</span>
+      <h3>Email Support</h3>
+      <p>For detailed feedback, catering enquiries, or partnership requests. Our team replies thoroughly within 4 hours.</p>
+      <a href="mailto:support@shuddhjain.in" class="btn-primary" style="width:100%;display:block;text-align:center;text-decoration:none">Send Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="help-tips">
+  <div class="section-header center">
+    <p class="section-tag">Pro Tips</p>
+    <h2 class="section-title">Get the Best Experience</h2>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-num">01</div><h4>Use the AI Chatbot</h4><p>Ask our AI for Paryushana dishes, ingredient details, or a personalised thali — available 24/7.</p></div>
+    <div class="tip-card"><div class="tip-num">02</div><h4>Set Dietary Preferences</h4><p>Update your Jain level in your profile — Standard, Strict, or Paryushana — for tailored menu suggestions.</p></div>
+    <div class="tip-card"><div class="tip-num">03</div><h4>Order Before 7 PM</h4><p>Evening orders placed before 7 PM are prepared freshest with guaranteed on-time delivery.</p></div>
+    <div class="tip-card"><div class="tip-num">04</div><h4>Use Coupon Codes</h4><p>Try JAIN20 (20% off), FIRST50 (₹50 off), or THALI30 (30% off orders ₹300+) on every order.</p></div>
+  </div>
+</section>
+
+<!-- AI CHATBOT -->
+<div id="ai-bubble" onclick="toggleChat()"><span class="ai-icon">🤖</span><span class="ai-pulse"></span></div>
+<div id="ai-chat" class="ai-chat-box">
+  <div class="ai-header">
+    <div class="ai-header-info"><div class="ai-avatar">🤖</div><div><strong>Jain AI Assistant</strong><span class="ai-status">● Online</span></div></div>
+    <button onclick="toggleChat()" class="ai-close">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot"><div class="msg-bubble">🙏 Jai Jinendra! I'm here to help with anything — orders, Jain food, dietary advice, or recommendations. What can I help you with?</div></div>
+  </div>
+  <div class="ai-input-area">
+    <input type="text" id="aiInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+    <button onclick="sendMessage()" class="ai-send">➤</button>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="color:#fff"><span class="logo-icon">☸</span><span>Shuddh<em>.</em></span></a>
+      <p>Pure Jain food, prepared with love. Nourishing families since 1999.</p>
+    </div>
+    <div class="footer-links"><h4>Pages</h4><a href="index.html">Home</a><a href="index.html#menu">Menu</a><a href="cart.html">Cart</a><a href="help.html">Help</a></div>
+    <div class="footer-links"><h4>Support</h4><a href="#">Track Order</a><a href="#">Refund Policy</a><a href="#">Privacy Policy</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Shuddh Jain Kitchen. Made with 🙏 & Ahimsa.</p><p class="footer-note">☸ Jai Jinendra ☸</p></div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+const FAQ = {
+  orders: [
+    {q:'How do I place an order?', a:'Browse our menu on the Home page, click the + button on any dish to add it to your cart, then go to the Cart page to review, apply coupons, and place your order. Payment options include UPI, card, netbanking, and cash on delivery.'},
+    {q:'Can I modify my order after placing it?', a:'Yes! You can modify your order within 5 minutes of placing it. Go to "My Orders" in your account → Select the order → Click "Modify". After 5 minutes, the kitchen begins preparation and changes are not possible.'},
+    {q:'How do I cancel my order?', a:'You can cancel within 10 minutes of ordering at no charge. After 10 minutes, a 20% cancellation fee applies. Once the order is out for delivery, cancellation is not possible. Go to My Orders → Select Order → Cancel.'},
+    {q:'What if I receive the wrong or incomplete order?', a:'Please take a photo and contact us immediately via Live Chat or call +91 98765 43210. We will arrange a free replacement within 30 minutes or issue a full refund, no questions asked.'},
+    {q:'Can I schedule an order in advance?', a:'Yes! On the checkout page, click "Schedule for Later" and select your preferred date and time slot. We accept advance bookings up to 3 days ahead, with a minimum 2-hour advance notice.'},
+  ],
+  payment: [
+    {q:'What payment methods are accepted?', a:'We accept: UPI (GPay, PhonePe, Paytm, BHIM), Credit/Debit Cards (Visa, Mastercard, RuPay), Net Banking (all major banks), Wallets (Paytm, Amazon Pay), and Cash on Delivery in select areas.'},
+    {q:'How long does a refund take?', a:'Refunds are processed within 24 hours: UPI — 1–2 hours, Credit/Debit Card — 5–7 business days, Net Banking — 3–5 business days, Wallet — instant. You will receive a confirmation email once processed.'},
+    {q:'Is my payment information secure?', a:'Absolutely. We use 256-bit SSL encryption and are PCI-DSS compliant. We never store your full card details. All transactions are processed through RBI-approved payment gateways with 3D Secure authentication.'},
+    {q:'Can I use multiple coupons on one order?', a:'Currently only one coupon code can be applied per order. However, loyalty points can be combined with a coupon code. Festival offers are automatically applied. Valid codes: JAIN20, FIRST50, THALI30.'},
+  ],
+  food: [
+    {q:'What makes Shuddh food truly Jain?', a:'Every dish excludes: onion, garlic, potato, carrot, radish, beetroot, and all root vegetables. During Paryushana, we also remove multi-seeded vegetables and green leafy vegetables after sunset. Each dish is prepared in dedicated Jain-only cookware.'},
+    {q:'Are your dishes certified Jain?', a:'Yes! We are certified by the Jain Food Quality Council (JFQC) and audited quarterly. Our kitchen is inspected by Jain scholars (Muni/Sadhvi representatives) twice a year. Our certificate number is JFQC-2024-AHM-007.'},
+    {q:'Do you have a Paryushana menu?', a:'Yes! Our Paryushana menu is available 30 days before the festival. It follows the strictest Digambara and Shwetambara guidelines. Look for the 🙏 badge in the menu. Special dishes include Farali Thali, Sabudana Preparations, and Shrikhand varieties.'},
+    {q:'Is your dairy from Jain-approved sources?', a:'Yes. All our ghee, milk, paneer, and curd come from A2 cow farms with non-violent cattle practices. Our dairy suppliers are Jain-family owned farms in Gujarat and Rajasthan, audited annually.'},
+    {q:'Do you offer gluten-free Jain options?', a:'Yes! Filter for "Gluten Free" in the app. Sabudana Khichdi, rice-based meals, all dal varieties, and most desserts are naturally gluten-free. All GF dishes are prepared in separate dedicated equipment.'},
+  ],
+  delivery: [
+    {q:'How long does delivery take?', a:'Standard delivery is 28–38 minutes. During peak hours (12–2 PM, 7–9 PM) it may take up to 45 minutes. You can track your delivery live after ordering. We notify you if there is any delay beyond the estimate.'},
+    {q:'What areas do you deliver to?', a:'We currently deliver in: Ahmedabad (all areas), Mumbai (South Mumbai, Andheri, Borivali, Thane), Surat (full city), Vadodara (central areas), and select areas in Jaipur and Delhi NCR. Enter your pin code on the website to confirm.'},
+    {q:'Is the packaging Jain-friendly?', a:'Yes! We use eco-friendly, food-safe packaging made from sugarcane fibre and recycled paper — absolutely no plastic. All containers are sealed with tamper-proof stickers. Hot dishes are double-packed with insulation to maintain temperature.'},
+    {q:'Do you deliver during Paryushana?', a:'Yes — in fact we run extended hours during Paryushana (6 AM to 9 PM). Our entire team is briefed on festival requirements. All deliveries are given priority, and we recommend pre-booking during this busy period.'},
+  ],
+  account: [
+    {q:'How do I create an account?', a:'Click "Get Started" in the navigation. Sign up instantly with Google, or fill in our 2-step form (basic details + Jain preferences). The process takes less than 2 minutes and gives you access to order history, saved addresses, and loyalty points.'},
+    {q:'How do I update my dietary preferences?', a:'Go to Profile → Preferences. Change your Jain level (Standard/Strict/Paryushana), update favourite categories, and set allergy alerts. Changes apply immediately to your menu recommendations and AI suggestions.'},
+    {q:'How do I save multiple delivery addresses?', a:'In your Profile under "Addresses", you can save up to 5 addresses (Home, Work, Parents, etc.) and label them. Set a default address for quick one-tap checkout. Addresses can be edited or deleted at any time.'},
+    {q:'I forgot my password. What do I do?', a:'On the Login page, click "Forgot password?" and enter your registered email. You will receive a 6-digit OTP to your mobile and email. Use the OTP to create a new password. The OTP is valid for 15 minutes.'},
+  ],
+  offers: [
+    {q:'How do I apply a coupon code?', a:'On the Cart page, enter your code in the "Promo Code" field and click Apply. Valid codes: JAIN20 (20% off any order), FIRST50 (₹50 flat off first order), THALI30 (30% off orders above ₹300). Codes are case-insensitive.'},
+    {q:'What is the Shuddh Loyalty Program?', a:'Every ₹100 spent earns 10 Shuddh Points. 100 points = ₹10 discount. Points never expire for active members. Gold members (₹5000+ lifetime spend) get 1.5x points, priority delivery, and exclusive festival offers.'},
+    {q:'Do you offer discounts for bulk or catering orders?', a:'Yes! For orders above ₹2,000 (events, pooja, corporate lunches), we offer 15–25% discount with free delivery. Contact: catering@shuddhjain.in or call our catering line: +91 98765 43211 for a custom quote.'},
+  ]
+};
+
+function renderFAQ(tab) {
+  const data = FAQ[tab] || FAQ.orders;
+  document.getElementById('faqList').innerHTML = data.map((item,i) => `
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFAQ(this)">
+        ${item.q}
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-answer"><p>${item.a}</p></div>
+    </div>`).join('');
+}
+
+function toggleFAQ(btn) {
+  const ans = btn.nextElementSibling;
+  const open = ans.classList.contains('open');
+  document.querySelectorAll('.faq-answer').forEach(a=>a.classList.remove('open'));
+  document.querySelectorAll('.faq-question').forEach(b=>b.classList.remove('open'));
+  if (!open) { ans.classList.add('open'); btn.classList.add('open'); }
+}
+
+function setTab(tab, btn) {
+  document.querySelectorAll('.faq-tab').forEach(b=>b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else { const b=document.querySelector(`.faq-tab[data-tab="${tab}"]`); if(b) b.classList.add('active'); }
+  renderFAQ(tab);
+}
+
+function jumpFaq(tab) {
+  setTab(tab);
+  setTimeout(() => document.getElementById('faqSection').scrollIntoView({behavior:'smooth'}), 100);
+}
+
+function quickSearch(q) { document.getElementById('helpSearch').value = q; doSearch(); }
+function doSearch() {
+  const val = document.getElementById('helpSearch').value.toLowerCase();
+  if (!val) return;
+  const map = [
+    {keys:['cancel','modify','order','track','schedule'], tab:'orders'},
+    {keys:['pay','refund','upi','card','money','billing'], tab:'payment'},
+    {keys:['jain','paryushana','onion','garlic','certif','ingredient','ghee','food'], tab:'food'},
+    {keys:['delivery','deliver','area','packaging','time'], tab:'delivery'},
+    {keys:['account','password','profile','address','login','signup'], tab:'account'},
+    {keys:['coupon','offer','discount','promo','loyalty','code'], tab:'offers'},
+  ];
+  for (const m of map) {
+    if (m.keys.some(k=>val.includes(k))) { jumpFaq(m.tab); return; }
+  }
+  jumpFaq('orders');
+}
+
+function openAI() {
+  toggleChat();
+  setTimeout(()=>{const i=document.getElementById('aiInput');if(i)i.focus();},400);
+}
+
+renderFAQ('orders');
+</script>
+</body>
+</html>

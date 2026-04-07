@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Your Cart – Shuddh Jain Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<nav id="navbar" class="scrolled">
+  <a href="index.html" class="logo"><span class="logo-icon">☸</span><span>Shuddh<em>.</em></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#menu">Menu</a></li>
+    <li><a href="cart.html" class="nav-active">🛒 Cart</a></li>
+    <li><a href="help.html">Help</a></li>
+    <li><a href="login.html" class="nav-login">Login</a></li>
+    <li><a href="signup.html" class="nav-signup">Get Started</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="cart-page-wrap">
+  <h1 class="cart-page-title">Your Cart <span class="cart-count-badge" id="cartCountBadge">0 items</span></h1>
+  <p class="cart-subtitle">All items are 100% Jain certified ☸ No onion · No garlic · No root vegetables</p>
+
+  <div class="cart-layout">
+    <!-- LEFT COLUMN -->
+    <div>
+      <div class="cart-empty" id="cartEmpty">
+        <span class="cart-empty-icon">🛒</span>
+        <h3>Your cart is empty!</h3>
+        <p>Add some delicious Jain dishes from our menu. 200+ pure options await!</p>
+        <a href="index.html#menu" class="btn-primary" style="margin-top:0.5rem">Browse Menu 🌿</a>
+      </div>
+      <div class="cart-items-panel" id="cartItemsPanel"></div>
+      <div class="cart-suggestions" id="cartSuggestions" style="display:none">
+        <p class="suggestions-title">🌿 You might also enjoy</p>
+        <div class="suggest-grid" id="suggestGrid"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: ORDER SUMMARY -->
+    <div class="order-summary" id="orderSummary">
+      <h3 class="summary-title">Order Summary</h3>
+
+      <!-- COUPON -->
+      <div class="coupon-section">
+        <label>🎁 Promo Code</label>
+        <div class="coupon-wrap">
+          <input type="text" id="couponInput" placeholder="e.g. JAIN20"/>
+          <button onclick="applyCoupon()">Apply</button>
+        </div>
+        <div class="coupon-applied" id="couponApplied" style="display:none">
+          <span id="couponAppliedText">✓ Coupon applied!</span>
+          <button onclick="removeCoupon()">✕</button>
+        </div>
+        <p class="coupon-msg" id="couponMsg"></p>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.6rem">
+          <span onclick="fillCoupon('JAIN20')" style="font-size:0.72rem;background:var(--saffron-light);color:var(--saffron-dark);padding:0.2rem 0.7rem;border-radius:50px;font-weight:600;cursor:pointer">JAIN20 – 20% off</span>
+          <span onclick="fillCoupon('FIRST50')" style="font-size:0.72rem;background:var(--saffron-light);color:var(--saffron-dark);padding:0.2rem 0.7rem;border-radius:50px;font-weight:600;cursor:pointer">FIRST50 – ₹50 off</span>
+          <span onclick="fillCoupon('THALI30')" style="font-size:0.72rem;background:var(--saffron-light);color:var(--saffron-dark);padding:0.2rem 0.7rem;border-radius:50px;font-weight:600;cursor:pointer">THALI30 – 30% off ₹300+</span>
+        </div>
+      </div>
+
+      <!-- DELIVERY ADDRESS -->
+      <div class="delivery-address">
+        <label>📍 Deliver To</label>
+        <label class="addr-option"><input type="radio" name="addr" value="home" checked/><div class="addr-info"><strong>🏠 Home</strong><small>42, Shanti Nagar, Ahmedabad – 380001</small></div></label>
+        <label class="addr-option"><input type="radio" name="addr" value="work"/><div class="addr-info"><strong>🏢 Work</strong><small>204, Ganesh Complex, SG Road</small></div></label>
+        <a href="#" style="font-size:0.82rem;color:var(--saffron);text-decoration:none;display:block;margin-top:0.4rem">+ Add new address</a>
+      </div>
+
+      <!-- SAVINGS BANNER -->
+      <div class="savings-banner" id="savingsBanner"><span>🎉</span><span>You're saving <strong id="savingsAmt">₹0</strong> on this order!</span></div>
+
+      <!-- PRICE BREAKDOWN -->
+      <div class="price-breakdown">
+        <div class="price-row"><span>Subtotal (<span id="summaryCount">0</span> items)</span><span id="subtotalAmt">₹0</span></div>
+        <div class="price-row discount" id="discountRow" style="display:none"><span>🎁 Discount</span><span id="discountAmt">-₹0</span></div>
+        <div class="price-row"><span>Delivery Fee</span><span id="deliveryFeeDisplay"><span class="del-free">FREE</span></span></div>
+        <div class="price-row"><span>Packaging & GST (5%)</span><span id="taxAmt">₹0</span></div>
+        <div class="price-row total"><span>Total Payable</span><span class="total-amt" id="totalAmt">₹0</span></div>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn" onclick="placeOrder()">
+        <span>🙏</span><span id="checkoutBtnText">Place Order</span>
+      </button>
+      <p class="delivery-estimate" id="deliveryEst"></p>
+      <div class="checkout-security">🔒 256-bit SSL &nbsp;·&nbsp; Secure Checkout &nbsp;·&nbsp; Jain Certified</div>
+
+      <div class="jain-guarantee"><span>☸</span><p>All items prepared in a dedicated Jain kitchen with zero cross-contamination and JFQC certification.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS OVERLAY -->
+<div class="order-success-overlay" id="orderOverlay">
+  <div class="order-success-modal">
+    <span class="success-check">🎉</span>
+    <h2>Order Placed! 🙏</h2>
+    <p>Your pure Jain meal is being lovingly prepared. Delivery is on its way with ahimsa packaging!</p>
+    <div class="order-id">Order ID: <span id="orderId">#SHD00000</span></div>
+    <div class="order-timer" id="orderTimer">🚴 Arriving in approximately 32 minutes</div>
+    <div class="order-steps">
+      <div class="order-step"><div class="ostep-icon">✅</div><div class="ostep-label">Confirmed</div></div>
+      <div class="ostep-line"></div>
+      <div class="order-step"><div class="ostep-icon">👨‍🍳</div><div class="ostep-label">Preparing</div></div>
+      <div class="ostep-line"></div>
+      <div class="order-step"><div class="ostep-icon">🚴</div><div class="ostep-label">On the way</div></div>
+      <div class="ostep-line"></div>
+      <div class="order-step"><div class="ostep-icon">🏠</div><div class="ostep-label">Delivered</div></div>
+    </div>
+    <button class="btn-primary" style="width:100%;margin-bottom:0.8rem" onclick="closeOrder()">Track Live Order 📍</button>
+    <a href="index.html#menu" style="display:block;text-align:center;color:var(--saffron);font-size:0.88rem;text-decoration:none">Order more dishes →</a>
+  </div>
+</div>
+
+<!-- AI CHATBOT -->
+<div id="ai-bubble" onclick="toggleChat()"><span class="ai-icon">🤖</span><span class="ai-pulse"></span></div>
+<div id="ai-chat" class="ai-chat-box">
+  <div class="ai-header">
+    <div class="ai-header-info"><div class="ai-avatar">🤖</div><div><strong>Jain AI Assistant</strong><span class="ai-status">● Online</span></div></div>
+    <button onclick="toggleChat()" class="ai-close">✕</button>
+  </div>
+  <div class="ai-messages" id="aiMessages">
+    <div class="ai-msg bot"><div class="msg-bubble">🙏 Jai Jinendra! Need help with your cart, have dietary questions, or want dish recommendations? I'm here!</div></div>
+  </div>
+  <div class="ai-input-area">
+    <input type="text" id="aiInput" placeholder="Ask me anything..." onkeydown="if(event.key==='Enter') sendMessage()"/>
+    <button onclick="sendMessage()" class="ai-send">➤</button>
+  </div>
+</div>
+<div id="cart-toast" class="cart-toast"></div>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" style="color:#fff"><span class="logo-icon">☸</span><span>Shuddh<em>.</em></span></a>
+      <p>Pure Jain food, prepared with love. Nourishing families since 1999.</p>
+    </div>
+    <div class="footer-links"><h4>Pages</h4><a href="index.html">Home</a><a href="index.html#menu">Menu</a><a href="help.html">Help</a><a href="login.html">Login</a></div>
+    <div class="footer-links"><h4>Support</h4><a href="help.html">Help Center</a><a href="#">Track Order</a><a href="#">Refund Policy</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 Shuddh Jain Kitchen. Made with 🙏 & Ahimsa.</p><p class="footer-note">☸ Jai Jinendra ☸</p></div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+const ALL_ITEMS = [
+  {id:1,name:'Jain Thali',desc:'Complete royal meal with dal, sabzi, roti, rice, papad & dessert.',price:249,oldPrice:299,emoji:'🍽️',bg:'linear-gradient(135deg,#ff9800,#e65100)',tag:'Best Seller'},
+  {id:2,name:'Dal Baati Churma',desc:'Traditional Rajasthani delight — crispy baatis with ghee-soaked dal.',price:199,oldPrice:249,emoji:'🥘',bg:'linear-gradient(135deg,#ffc107,#ff8f00)',tag:'Popular'},
+  {id:3,name:'Sabudana Khichdi',desc:'Light sago pearls cooked with peanuts and mild spices.',price:129,oldPrice:149,emoji:'🥣',bg:'linear-gradient(135deg,#cddc39,#827717)',tag:'Jain Fasting'},
+  {id:4,name:'Shrikhand',desc:'Hung curd dessert with sugar, cardamom and saffron.',price:89,oldPrice:109,emoji:'🍮',bg:'linear-gradient(135deg,#ab47bc,#6a1b9a)',tag:'Pure Veg'},
+  {id:5,name:'Methi Thepla',desc:'Soft fenugreek flatbreads — perfect for breakfast or travel.',price:79,oldPrice:99,emoji:'🫓',bg:'linear-gradient(135deg,#66bb6a,#2e7d32)',tag:'Fresh'},
+  {id:6,name:'Mango Lassi',desc:'Thick, creamy mango yogurt drink — cool and refreshing.',price:69,oldPrice:89,emoji:'🥤',bg:'linear-gradient(135deg,#ffca28,#f57f17)',tag:'Summer Special'},
+  {id:7,name:'Ragda Pattice',desc:'Crispy potato-free tikkis with spiced white peas curry.',price:109,oldPrice:139,emoji:'🧆',bg:'linear-gradient(135deg,#ff7043,#bf360c)',tag:'No Potato'},
+  {id:8,name:'Kadhi Pakoda',desc:'Tangy yogurt curry with crispy gram flour fritters.',price:149,oldPrice:179,emoji:'🍲',bg:'linear-gradient(135deg,#ffb300,#e65100)',tag:'Comfort Food'},
+  {id:9,name:'Mathri',desc:'Crispy crackers with ajwain — perfect chai-time snack.',price:59,oldPrice:79,emoji:'🥮',bg:'linear-gradient(135deg,#d4a853,#a0522d)',tag:'Crispy'},
+  {id:10,name:'Rose Sharbat',desc:'Chilled rose-flavoured water with basil seeds.',price:49,oldPrice:59,emoji:'🌹',bg:'linear-gradient(135deg,#f48fb1,#ad1457)',tag:'No Sugar Added'},
+  {id:11,name:'Gajar Halwa',desc:'Slow-cooked carrot halwa with milk, ghee and cardamom.',price:99,oldPrice:119,emoji:'🍠',bg:'linear-gradient(135deg,#ef5350,#b71c1c)',tag:'Winter Special'},
+  {id:12,name:'Poha',desc:'Flattened rice with turmeric, lemon and fresh coriander.',price:69,oldPrice:89,emoji:'🍚',bg:'linear-gradient(135deg,#fff176,#f9a825)',tag:'Light'},
+];
+
+const COUPONS = {
+  'JAIN20':  {type:'percent', value:20, label:'20% off'},
+  'FIRST50': {type:'flat',    value:50, label:'₹50 off'},
+  'THALI30': {type:'percent', value:30, label:'30% off', minOrder:300},
+};
+
+let cart = [];
+let couponCode = '';
+
+function loadCart() {
+  try { cart = JSON.parse(sessionStorage.getItem('shuddh_cart') || '[]'); } catch { cart = []; }
+  // Pre-load demo items if cart is empty (for demo purposes)
+  if (cart.length === 0) {
+    cart = [
+      {...ALL_ITEMS[0], qty:1},
+      {...ALL_ITEMS[1], qty:2},
+      {...ALL_ITEMS[3], qty:1},
+    ];
+    saveCartData();
+  }
+}
+function saveCartData() {
+  sessionStorage.setItem('shuddh_cart', JSON.stringify(cart));
+}
+
+function renderCart() {
+  const panel = document.getElementById('cartItemsPanel');
+  const empty = document.getElementById('cartEmpty');
+  const sugg  = document.getElementById('cartSuggestions');
+  const badge = document.getElementById('cartCountBadge');
+  const summary = document.getElementById('orderSummary');
+
+  const totalQty = cart.reduce((s,i) => s+i.qty, 0);
+  badge.textContent = totalQty + (totalQty===1?' item':' items');
+
+  if (cart.length === 0) {
+    empty.classList.add('show'); panel.innerHTML = '';
+    sugg.style.display = 'none';
+    summary.style.opacity = '0.5'; summary.style.pointerEvents = 'none';
+    document.getElementById('checkoutBtn').disabled = true;
+    document.getElementById('deliveryEst').textContent = '';
+    updateSummary(); return;
+  }
+  empty.classList.remove('show');
+  summary.style.opacity = '1'; summary.style.pointerEvents = 'all';
+  document.getElementById('checkoutBtn').disabled = false;
+  document.getElementById('deliveryEst').textContent = '⚡ Estimated delivery: 28–38 min';
+
+  panel.innerHTML = cart.map(item => `
+    <div class="cart-item" id="ci${item.id}">
+      <div class="cart-item-emoji" style="background:${item.bg}">${item.emoji}</div>
+      <div class="cart-item-info">
+        <h3>${item.name}</h3>
+        <span class="cart-item-tag">✦ ${item.tag}</span>
+        <p class="cart-item-desc">${item.desc}</p>
+      </div>
+      <div class="cart-item-qty">
+        <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+        <span class="qty-num" id="qn${item.id}">${item.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+      </div>
+      <div class="cart-item-price">
+        <div class="price-main" id="pm${item.id}">₹${item.price * item.qty}</div>
+        <div class="price-unit">₹${item.price} each</div>
+      </div>
+      <button class="remove-btn" onclick="removeItem(${item.id})" title="Remove item">✕</button>
+    </div>
+  `).join('');
+
+  // Suggestions
+  const inCart = cart.map(c => c.id);
+  const suggested = ALL_ITEMS.filter(i => !inCart.includes(i.id)).slice(0,3);
+  if (suggested.length) {
+    sugg.style.display = 'block';
+    document.getElementById('suggestGrid').innerHTML = suggested.map(i => `
+      <div class="suggest-card" onclick="addSuggest(${i.id})">
+        <div class="suggest-emoji" style="background:${i.bg}">${i.emoji}</div>
+        <div class="suggest-info"><h4>${i.name}</h4><span>₹${i.price}</span></div>
+        <button class="suggest-add" onclick="event.stopPropagation();addSuggest(${i.id})">+</button>
+      </div>`).join('');
+  } else { sugg.style.display = 'none'; }
+
+  updateSummary();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id===id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { removeItem(id); return; }
+  document.getElementById('qn'+id).textContent = item.qty;
+  const pm = document.getElementById('pm'+id);
+  pm.textContent = '₹'+(item.price*item.qty);
+  pm.style.transform = 'scale(1.2)'; pm.style.color = 'var(--saffron)';
+  setTimeout(() => { pm.style.transform=''; pm.style.color=''; }, 300);
+  const qty = cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCountBadge').textContent = qty+(qty===1?' item':' items');
+  saveCartData(); updateSummary();
+}
+
+function removeItem(id) {
+  const el = document.getElementById('ci'+id);
+  if (el) { el.classList.add('removing'); setTimeout(() => { cart = cart.filter(i=>i.id!==id); saveCartData(); renderCart(); }, 400); }
+}
+
+function addSuggest(id) {
+  const item = ALL_ITEMS.find(i=>i.id===id);
+  if (!item) return;
+  const ex = cart.find(c=>c.id===id);
+  if (ex) ex.qty++; else cart.push({...item, qty:1});
+  saveCartData(); renderCart();
+  const t = document.getElementById('cart-toast');
+  if (t) { t.innerHTML=`<span>✓</span> "${item.name}" added!`; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
+}
+
+function updateSummary() {
+  const subtotal = cart.reduce((s,i)=>s+i.price*i.qty, 0);
+  const totalQty = cart.reduce((s,i)=>s+i.qty, 0);
+  const delivery = subtotal >= 299 ? 0 : 40;
+  const tax = Math.round(subtotal * 0.05);
+  let discount = 0;
+  if (couponCode && COUPONS[couponCode]) {
+    const c = COUPONS[couponCode];
+    if (!c.minOrder || subtotal >= c.minOrder)
+      discount = c.type==='percent' ? Math.round(subtotal*c.value/100) : c.value;
+  }
+  const total = Math.max(0, subtotal - discount + delivery + tax);
+  const origTotal = cart.reduce((s,i)=>s+i.oldPrice*i.qty, 0);
+  const savings = origTotal - subtotal + discount;
+
+  document.getElementById('summaryCount').textContent = totalQty;
+  document.getElementById('subtotalAmt').textContent = '₹'+subtotal;
+  document.getElementById('taxAmt').textContent = '₹'+tax;
+  document.getElementById('totalAmt').textContent = '₹'+total;
+  document.getElementById('deliveryFeeDisplay').innerHTML = delivery===0 ? '<span class="del-free">FREE</span>' : '₹'+delivery;
+  const dr = document.getElementById('discountRow');
+  if (discount > 0) { dr.style.display='flex'; document.getElementById('discountAmt').textContent='-₹'+discount; }
+  else { dr.style.display='none'; }
+  const sb = document.getElementById('savingsBanner');
+  if (savings > 0) { sb.classList.add('show'); document.getElementById('savingsAmt').textContent='₹'+savings; }
+  else { sb.classList.remove('show'); }
+  const btnTxt = document.getElementById('checkoutBtnText');
+  if (btnTxt) btnTxt.textContent = cart.length>0 ? `Place Order · ₹${total}` : 'Place Order';
+}
+
+function fillCoupon(code) { document.getElementById('couponInput').value=code; applyCoupon(); }
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const msg = document.getElementById('couponMsg');
+  const applied = document.getElementById('couponApplied');
+  if (!code) { msg.textContent='Please enter a coupon code.'; msg.className='coupon-msg error'; return; }
+  const c = COUPONS[code];
+  if (!c) { msg.textContent='❌ Invalid code. Try: JAIN20, FIRST50, or THALI30'; msg.className='coupon-msg error'; couponCode=''; updateSummary(); return; }
+  const sub = cart.reduce((s,i)=>s+i.price*i.qty,0);
+  if (c.minOrder && sub < c.minOrder) { msg.textContent=`❌ Minimum order ₹${c.minOrder} needed for this code.`; msg.className='coupon-msg error'; return; }
+  couponCode = code;
+  applied.style.display='flex';
+  document.getElementById('couponAppliedText').textContent = `✓ "${code}" — ${c.label} applied!`;
+  msg.textContent='🎉 Coupon applied successfully!'; msg.className='coupon-msg success';
+  updateSummary();
+}
+function removeCoupon() {
+  couponCode=''; document.getElementById('couponApplied').style.display='none';
+  document.getElementById('couponInput').value=''; document.getElementById('couponMsg').textContent='';
+  updateSummary();
+}
+
+function placeOrder() {
+  if (!cart.length) return;
+  const btn = document.getElementById('checkoutBtn');
+  btn.innerHTML='⏳ Processing your order...'; btn.disabled=true;
+  setTimeout(() => {
+    const id='#SHD'+Math.floor(10000+Math.random()*90000);
+    const mins=28+Math.floor(Math.random()*12);
+    document.getElementById('orderId').textContent=id;
+    document.getElementById('orderTimer').textContent=`🚴 Arriving in approximately ${mins} minutes`;
+    document.getElementById('orderOverlay').classList.add('show');
+    cart=[]; saveCartData();
+  }, 1800);
+}
+function closeOrder() {
+  document.getElementById('orderOverlay').classList.remove('show');
+  renderCart();
+  const btn=document.getElementById('checkoutBtn');
+  btn.innerHTML='<span>🙏</span><span id="checkoutBtnText">Place Order</span>';
+  btn.disabled=false;
+}
+
+loadCart(); renderCart();
+</script>
+</body>
+</html>

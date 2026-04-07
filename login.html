@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login – Shuddh Jain Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body class="auth-body">
+<div id="cursor"></div>
+<div id="cursor-dot"></div>
+
+<div class="auth-page">
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-left-blobs"><div class="alb1"></div><div class="alb2"></div></div>
+    <div class="auth-left-content">
+      <a href="index.html" class="logo auth-logo"><span class="logo-icon">☸</span><span>Shuddh<em>.</em></span></a>
+      <h2 class="auth-left-title">Pure Food,<br/><em>Pure Life.</em></h2>
+      <p class="auth-left-sub">Join thousands of Jain families who trust Shuddh for authentic, compassionate cuisine delivered fresh to their door.</p>
+      <div class="auth-features">
+        <div class="auth-feat"><span>☸</span><p>Strictly Jain Certified Kitchen</p></div>
+        <div class="auth-feat"><span>🌿</span><p>No Onion · No Garlic · No Root Veggies</p></div>
+        <div class="auth-feat"><span>⚡</span><p>30-min delivery, 365 days a year</p></div>
+        <div class="auth-feat"><span>🤖</span><p>AI-powered Jain food recommendations</p></div>
+        <div class="auth-feat"><span>🎁</span><p>Exclusive offers for registered members</p></div>
+      </div>
+      <div class="auth-left-mandala">☸</div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <div class="auth-form-header">
+        <h1>Welcome Back 🙏</h1>
+        <p>Sign in to your Shuddh account to continue</p>
+      </div>
+
+      <div class="social-btns">
+        <button class="social-btn" onclick="socialLogin('Google')">
+          <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.7 2.5 30.2 0 24 0 14.8 0 7 5.4 3.2 13.3l7.9 6.1C13 13.4 18 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.7-.1-3.3-.4-4.8H24v9.1h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8C43.6 37.5 46.5 31.4 46.5 24.5z"/><path fill="#FBBC05" d="M11.1 28.6A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.1.7-4.6l-7.9-6.1A23.9 23.9 0 0 0 0 24c0 3.8.9 7.4 2.5 10.6l8.6-6z"/><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7.5-5.8c-2.1 1.4-4.7 2.2-7.7 2.2-5.9 0-10.9-3.9-12.8-9.3l-8.5 6.6C7 42.6 14.9 48 24 48z"/></svg>
+          Continue with Google
+        </button>
+        <button class="social-btn" onclick="socialLogin('Phone')"><span>📱</span> Continue with Phone OTP</button>
+      </div>
+
+      <div class="divider"><span>or sign in with email</span></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="input-icon">📧</span>
+            <input type="email" id="loginEmail" placeholder="your@email.com" required autocomplete="email"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password <a href="#" class="forgot-link" onclick="showForgot(event)">Forgot password?</a></label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="loginPass" placeholder="Enter your password" required/>
+            <button type="button" class="toggle-pass" onclick="togglePass('loginPass',this)">👁</button>
+          </div>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="remember"/>
+          <label for="remember">Keep me signed in for 30 days</label>
+        </div>
+        <button type="submit" class="btn-auth" id="loginBtn">
+          <span id="loginBtnText">Sign In 🙏</span>
+        </button>
+      </form>
+
+      <!-- Forgot Password (hidden by default) -->
+      <div id="forgotPanel" style="display:none;margin-top:1rem;padding:1.2rem;background:var(--cream);border-radius:var(--radius-sm);border:1.5px solid rgba(45,31,20,0.1)">
+        <p style="font-size:0.88rem;color:var(--text-mid);margin-bottom:0.8rem;font-weight:600">🔑 Reset your password</p>
+        <div class="input-wrap" style="margin-bottom:0.8rem">
+          <span class="input-icon">📧</span>
+          <input type="email" placeholder="Enter your registered email"/>
+        </div>
+        <button class="btn-auth" style="padding:0.7rem" onclick="sendReset()">Send Reset OTP</button>
+      </div>
+
+      <p class="auth-switch">Don't have an account? <a href="signup.html">Create one free →</a></p>
+      <p class="auth-footer-note">By signing in, you agree to our <a href="#">Terms</a> & <a href="#">Privacy Policy</a>.</p>
+
+      <div style="margin-top:1.5rem;padding:1rem;background:var(--leaf-pale);border-radius:var(--radius-sm);display:flex;gap:0.6rem;align-items:flex-start">
+        <span style="font-size:1.1rem">☸</span>
+        <p style="font-size:0.78rem;color:var(--leaf);line-height:1.5">Your Shuddh account saves your Jain dietary preferences and order history for a personalised experience every time.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+<script>
+function handleLogin(e) {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const txt = document.getElementById('loginBtnText');
+  txt.textContent = '⏳ Signing in...';
+  btn.disabled = true;
+  setTimeout(() => showToastRedirect('✅ Login successful! Welcome back 🙏', 'index.html'), 1500);
+}
+function togglePass(id, btn) {
+  const inp = document.getElementById(id);
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+  btn.textContent = inp.type === 'password' ? '👁' : '🙈';
+}
+function socialLogin(type) {
+  showToastRedirect(`Signing in with ${type}... 🙏`, 'index.html');
+}
+function showForgot(e) {
+  e.preventDefault();
+  const p = document.getElementById('forgotPanel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+}
+function sendReset() {
+  showToastRedirect('✅ OTP sent to your email! Check your inbox 📧', null);
+  setTimeout(() => document.getElementById('forgotPanel').style.display = 'none', 2500);
+}
+function showToastRedirect(msg, url) {
+  const t = document.createElement('div');
+  t.className = 'auth-toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.classList.add('show'), 10);
+  if (url) setTimeout(() => window.location.href = url, 2000);
+}
+</script>
+</body>
+</html>
